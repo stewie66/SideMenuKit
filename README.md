@@ -37,6 +37,7 @@ struct EditorView: View {
 
 - Apply it **inside** the NavigationStack, on the screen's content.
 - **Include a Back item** on pushed screens. The navigation bar is hidden, so its back button is gone and swipe-back may be too.
+- To use the menu only on iPhone Duo, add `.detectsFoldablePhone()` to the app's root view, read `@Environment(\.isFoldablePhone)` in the screen, and pass it as `isEnabled:`. Show the screen's own toolbar when it's false.
 - Pass `isEnabled: false` to show the screen's own bars instead, for example from a setting.
 - Your content decides how much of the width it uses. Add `.ignoresSafeArea(.container, edges: .horizontal)` to grids and canvases, and leave text inside the safe area.
 
