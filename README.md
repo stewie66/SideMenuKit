@@ -14,10 +14,10 @@ It also builds for macOS 15 and up, where the menu does nothing. Code shared wit
 
 ## Use it in an app
 
-Add the package, from version 1.0.0:
+Add the package, from version 1.0.1:
 
 ```swift
-.package(url: "https://github.com/stewie66/SideMenuKit", from: "1.0.0")
+.package(url: "https://github.com/stewie66/SideMenuKit", from: "1.0.1")
 ```
 
 Then:
@@ -100,3 +100,7 @@ Set these on a `SideMenuConfiguration` and pass it as `configuration:`.
 - [ ] Page demo: Next steps through the remaining actions, and Style opens a menu that holds the panel open
 - [ ] Page demo: with the keyboard open, the menu shows as many buttons as fit above it
 - [ ] Page demo: the bar at the bottom reaches both sides, with its text clear of the camera
+
+## License
+
+SideMenuKit is available under the MIT License. See [LICENSE](LICENSE).
