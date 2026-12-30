@@ -151,17 +151,22 @@ struct SideMenuHost<Content: View>: View {
         }
     }
 
-    private func toolbarButton(_ item: SideMenuItem) -> some View {
-        Button(role: item.isDestructive ? .destructive : nil, action: item.action) {
-            Label(item.title, systemImage: item.systemImage)
+    @ViewBuilder private func toolbarButton(_ item: SideMenuItem) -> some View {
+        if let menu = item.menu {
+            Menu(item.title, systemImage: item.systemImage) { menu() }
+                .disabled(item.isDisabled)
+        } else {
+            Button(role: item.isDestructive ? .destructive : nil, action: item.action) {
+                Label(item.title, systemImage: item.systemImage)
+            }
+            .disabled(item.isDisabled)
         }
-        .disabled(item.isDisabled)
     }
 
     /// Invisible buttons, so shortcuts work whichever page or bar is showing.
     private var shortcuts: some View {
         ZStack {
-            ForEach(items.filter { $0.shortcut != nil }) { item in
+            ForEach(items.filter { $0.shortcut != nil && $0.menu == nil }) { item in
                 Button(item.title, action: item.action)
                     .keyboardShortcut(item.shortcut)
                     .disabled(item.isDisabled)

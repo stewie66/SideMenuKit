@@ -6,6 +6,8 @@ public struct SideMenuItem: Identifiable {
     let title: String
     let systemImage: String
     let action: @MainActor () -> Void
+    /// Set for an item that opens a native menu instead of performing an action.
+    let menu: (@MainActor () -> AnyView)?
 
     var isSelected = false
     var isDisabled = false
@@ -13,6 +15,7 @@ public struct SideMenuItem: Identifiable {
     var keepsMenuOpen = false
     var badge: Int?
     var shortcut: KeyboardShortcut?
+    var shortTitle: String?
 
     /// - Parameter id: Defaults to the title. Pass your own if two items share a title.
     public init(
@@ -25,12 +28,35 @@ public struct SideMenuItem: Identifiable {
         self.title = title
         self.systemImage = systemImage
         self.action = action
+        menu = nil
+    }
+
+    /// An item that opens a native menu, which can hold submenus, pickers and toggles.
+    /// The side menu stays out while the native menu is open.
+    ///
+    /// Write out the `menu:` label. Swift takes a trailing closure of several views for the
+    /// other initialiser's `action`, with only a warning that the views are unused.
+    ///
+    /// - Parameter id: Defaults to the title. Pass your own if two items share a title.
+    public init<MenuContent: View>(
+        _ title: String,
+        systemImage: String,
+        id: String? = nil,
+        @ViewBuilder menu: @escaping @MainActor () -> MenuContent
+    ) {
+        self.id = id ?? title
+        self.title = title
+        self.systemImage = systemImage
+        action = {}
+        self.menu = { AnyView(menu()) }
     }
 
     /// Highlights the item, for example the current tab or an active mode.
     public func selected(_ value: Bool = true) -> Self { with { $0.isSelected = value } }
     public func disabled(_ value: Bool = true) -> Self { with { $0.isDisabled = value } }
     public func destructive(_ value: Bool = true) -> Self { with { $0.isDestructive = value } }
+    /// Shown under the icon in place of a title too long for it. VoiceOver still reads the title.
+    public func shortTitle(_ value: String?) -> Self { with { $0.shortTitle = value } }
     /// Zero or nil hides the badge.
     public func badge(_ count: Int?) -> Self { with { $0.badge = count } }
     /// Leaves the menu out after a tap, for things people press repeatedly such as Undo.

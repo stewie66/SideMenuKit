@@ -41,6 +41,30 @@ struct EditorView: View {
 - Pass `isEnabled: false` to show the screen's own bars instead, for example from a setting.
 - Your content decides how much of the width it uses. Add `.ignoresSafeArea(.container, edges: .horizontal)` to grids and canvases, and leave text inside the safe area.
 
+## Items that open a menu
+
+An item can open a native menu, with submenus, pickers and toggles. The side menu stays out while it's open:
+
+```swift
+SideMenuItem("Format", systemImage: "paintbrush", menu: {
+    Toggle("Bold", isOn: $isBold)
+    Picker("Alignment", selection: $alignment) { … }
+})
+```
+
+Write out `menu:`. Without it, Swift takes a closure of several views for a button's action, and the button does nothing.
+
+For a title too long to fit under its icon, add `.shortTitle("Extend")`. VoiceOver still reads the title.
+
+## Filling the screen
+
+With the bars hidden, your own bars and panels have to keep clear of the camera and the fold.
+
+- **Bars:** add `.fillsScreenWidth()` to run a bar's background to both sides, and pad its content by `@Environment(\.barInsets)` to keep it clear of the camera.
+- **Anything else near the camera:** `CameraClearance` says where the camera covers a view. Read it with `onGeometryChange(for: CameraClearance.self) { CameraClearance($0) }`.
+- **Partly folded:** `FoldPosition` gives the space on each side of a fold that runs from top to bottom. Read it the same way.
+- **Top of the screen:** iOS keeps touches in the top 20 points of iPhone Duo's screen. Start anything people tap below `FullScreen.untouchableTop`. The menu does this itself.
+
 ## Options
 
 Set these on a `SideMenuConfiguration` and pass it as `configuration:`.
@@ -48,12 +72,14 @@ Set these on a `SideMenuConfiguration` and pass it as `configuration:`.
 | Option | Default | What it does |
 |---|---|---|
 | `autoHideAfter` | 4 | Seconds before the menu hides. `nil` keeps it open. |
+| `peeksWhenOpened` | true | Shows the menu for a moment when the screen opens and when the app comes back from the background. Taps elsewhere still reach the content. |
 | `whenBarsAreHorizontal` | `.sideMenu(.trailing)` | For the inner display in portrait and other iPhones. `.systemToolbar` shows the same actions in a bottom bar. |
 | `showsTitles` | true | Labels under icons |
 | `showsHandle` | true | Thin tab at the edge, which can also be tapped |
 | `hidesStatusBar` | true | Hides the clock and battery |
 | `extraTopClearance` | 0 | Extra space at the top of the strip |
 | `itemWidth`, `itemHeight` | 64, 54 | Button size in points |
+| `nextPageTitle`, `nextPageSystemImage` | More, `ellipsis` | The button that shows the next page of items |
 
 ## What to check in the simulator
 
@@ -63,4 +89,6 @@ Set these on a `SideMenuConfiguration` and pass it as `configuration:`.
 - [ ] Inner display, portrait: the menu or the bottom bar appears, depending on the setting
 - [ ] Split View, app on the left: the menu is on the left, and the swipe works there
 - [ ] Partly folded like a laptop: the menu sits on one side of the fold
-- [ ] Page demo: More steps through the remaining actions
+- [ ] Page demo: Next steps through the remaining actions, and Style opens a menu that holds the panel open
+- [ ] Page demo: with the keyboard open, the menu shows as many buttons as fit above it
+- [ ] Page demo: the bar at the bottom reaches both sides, with its text clear of the camera

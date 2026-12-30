@@ -15,6 +15,10 @@ public struct SideMenuConfiguration {
     /// Seconds before the open menu hides itself. Nil means it stays until dismissed.
     /// Ignored while VoiceOver or Switch Control is running.
     public var autoHideAfter: Double? = 4
+    /// Slides the menu out for a moment when the screen opens and when the app comes back from
+    /// the background, so people know it's there. Taps elsewhere still reach the content.
+    /// Doesn't happen while VoiceOver or Switch Control is running.
+    public var peeksWhenOpened = true
     public var whenBarsAreHorizontal: HorizontalBarBehavior = .sideMenu(.trailing)
     /// Shows small labels under the icons.
     public var showsTitles = true
@@ -25,6 +29,10 @@ public struct SideMenuConfiguration {
     public var extraTopClearance: CGFloat = 0
     public var itemWidth: CGFloat = 64
     public var itemHeight: CGFloat = 54
+    /// The button that steps through the pages when the items don't all fit. Change it
+    /// if the app has a More item of its own.
+    public var nextPageTitle = "More"
+    public var nextPageSystemImage = "ellipsis"
 
     public init() {}
 }

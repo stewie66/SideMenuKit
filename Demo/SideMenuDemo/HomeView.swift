@@ -4,6 +4,7 @@ import SideMenuKit
 @Observable
 final class DemoSettings {
     var autoHides = true
+    var peeks = true
     var showsTitles = true
     var showsHandle = true
     var hidesStatusBar = true
@@ -13,6 +14,7 @@ final class DemoSettings {
     var configuration: SideMenuConfiguration {
         var value = SideMenuConfiguration()
         value.autoHideAfter = autoHides ? 4 : nil
+        value.peeksWhenOpened = peeks
         value.showsTitles = showsTitles
         value.showsHandle = showsHandle
         value.hidesStatusBar = hidesStatusBar
@@ -35,6 +37,7 @@ struct HomeView: View {
                 }
                 Section("Menu") {
                     Toggle("Hide after 4 seconds", isOn: $settings.autoHides)
+                    Toggle("Show briefly when opened", isOn: $settings.peeks)
                     Toggle("Titles under icons", isOn: $settings.showsTitles)
                     Toggle("Edge handle", isOn: $settings.showsHandle)
                     Toggle("Hide status bar", isOn: $settings.hidesStatusBar)

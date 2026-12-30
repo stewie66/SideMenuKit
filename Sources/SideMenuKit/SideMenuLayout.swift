@@ -29,6 +29,14 @@ enum SideMenuLayout {
         return best
     }
 
+    /// The safe area below the content, without the keyboard's height.
+    ///
+    /// `fullHeight` ignores the container's safe area but not the keyboard's, so the
+    /// keyboard has already shortened it and mustn't be taken off again.
+    static func bottomInset(fullHeight: Double, topInset: Double, safeHeight: Double) -> Double {
+        max(0, fullHeight - topInset - safeHeight)
+    }
+
     /// How many buttons of `itemHeight` fit in `height`. Never less than 2,
     /// so there is always room for one action and the More button.
     static func capacity(height: Double, itemHeight: Double, spacing: Double, padding: Double) -> Int {
