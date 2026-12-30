@@ -23,7 +23,7 @@ public struct CameraClearance: Equatable, Sendable {
 
     public init(_ proxy: GeometryProxy) {
         var camera = CGRect.null
-        if #available(iOS 27.1, *) {
+        if #available(iOS 27.1, macOS 27.1, *) {
             camera = proxy.reservedRegions(kind: .occlusion).map(\.frame).reduce(.null) { $0.union($1) }
         }
         self.init(camera: camera, size: proxy.size)

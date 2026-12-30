@@ -16,6 +16,7 @@ extension View {
     }
 }
 
+#if os(iOS)
 private struct FoldablePhoneDetector: ViewModifier {
     @State private var isFoldable = false
 
@@ -33,3 +34,9 @@ private struct FoldablePhoneDetector: ViewModifier {
         }
     }
 }
+#else
+/// No Mac folds.
+private struct FoldablePhoneDetector: ViewModifier {
+    func body(content: Content) -> some View { content }
+}
+#endif

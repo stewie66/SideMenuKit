@@ -4,6 +4,8 @@ A menu that stays hidden until you swipe in from the side, so an app can use the
 
 Needs Xcode 27.1 or later to build. Runs on iOS 18 and up.
 
+It also builds for macOS 15 and up, where the menu does nothing. Code shared with a Mac app can use it without `#if os(iOS)`, and the Mac keeps its own toolbar.
+
 ## Try the demo
 
 1. Open `Demo/SideMenuDemo.xcodeproj` in Xcode.
@@ -12,7 +14,13 @@ Needs Xcode 27.1 or later to build. Runs on iOS 18 and up.
 
 ## Use it in an app
 
-Add this folder as a local package (File > Add Package Dependencies > Add Local), then:
+Add the package, from version 1.0.0:
+
+```swift
+.package(url: "https://github.com/stewie66/SideMenuKit", from: "1.0.0")
+```
+
+Then:
 
 ```swift
 import SideMenuKit

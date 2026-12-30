@@ -1,3 +1,4 @@
+#if os(iOS)
 import SwiftUI
 import UIKit
 
@@ -54,3 +55,4 @@ struct EdgeSwipe: UIGestureRecognizerRepresentable {
         }
     }
 }
+#endif

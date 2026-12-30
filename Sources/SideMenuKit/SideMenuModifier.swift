@@ -1,3 +1,4 @@
+#if os(iOS)
 import SwiftUI
 
 extension View {
@@ -176,3 +177,4 @@ struct SideMenuHost<Content: View>: View {
         .accessibilityHidden(true)
     }
 }
+#endif

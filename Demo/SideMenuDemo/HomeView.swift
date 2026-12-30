@@ -46,8 +46,20 @@ struct HomeView: View {
                 Section("Testing") {
                     Toggle("Outline camera and fold", isOn: $settings.showsRegions)
                 }
+                Section("About") {
+                    LabeledContent("Version", value: Bundle.main.versionAndBuild)
+                }
             }
             .navigationTitle("Side Menu")
         }
+    }
+}
+
+private extension Bundle {
+    /// Such as "1.0 (1)", from the app's Info.plist.
+    var versionAndBuild: String {
+        let version = object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"
+        let build = object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "–"
+        return "\(version) (\(build))"
     }
 }

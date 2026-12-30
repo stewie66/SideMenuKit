@@ -21,7 +21,7 @@ public struct FoldPosition: Equatable, Sendable {
 
     public init(_ proxy: GeometryProxy) {
         var fold = CGRect.zero
-        if #available(iOS 27.1, *) { fold = proxy.reservedRegions(kind: .division).first?.frame ?? .zero }
+        if #available(iOS 27.1, macOS 27.1, *) { fold = proxy.reservedRegions(kind: .division).first?.frame ?? .zero }
         self.init(fold: fold, in: proxy.size)
     }
 }

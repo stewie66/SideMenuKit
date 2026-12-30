@@ -1,3 +1,4 @@
+#if os(iOS)
 import SwiftUI
 
 /// Works out where the panel can go, then draws the handle and the panel there.
@@ -317,3 +318,4 @@ private struct MenuButtonStyle: ButtonStyle {
             .onChange(of: configuration.isPressed) { _, isPressed in onOpenChange(isPressed) }
     }
 }
+#endif
